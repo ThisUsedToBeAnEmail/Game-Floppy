@@ -1,7 +1,7 @@
 # This Makefile is for the Game::Floppy extension to perl.
 #
 # It was generated automatically by MakeMaker version
-# 7.70 (Revision: 77000) from the contents of
+# 7.7702 (Revision: 77702) from the contents of
 # Makefile.PL. Don't edit this file, edit Makefile.PL instead.
 #
 #       ANY CHANGES MADE HERE WILL BE LOST!
@@ -15,22 +15,24 @@
 #     AUTHOR => [q[LNATION <email@lnation.org>]]
 #     BUILD_REQUIRES => {  }
 #     CONFIGURE_REQUIRES => { ExtUtils::MakeMaker=>q[0] }
-#     EXE_FILES => [q[floppy.pl]]
+#     EXE_FILES => [q[bin/floppy]]
 #     LICENSE => q[artistic_2]
-#     MIN_PERL_VERSION => q[5.006]
+#     META_MERGE => { meta-spec=>{ version=>q[2] }, prereqs=>{ runtime=>{ recommends=>{ Raylib::FFI=>q[0.02], Term::ReadKey=>q[0] } } }, resources=>{ repository=>{ type=>q[git], url=>q[https://github.com/ThisUsedToBeAnEmail/Game-Floppy.git], web=>q[https://github.com/ThisUsedToBeAnEmail/Game-Floppy] } } }
+#     MIN_PERL_VERSION => q[5.014]
 #     NAME => q[Game::Floppy]
-#     PREREQ_PM => { Raylib::FFI=>q[0.02], Test::More=>q[0] }
-#     TEST_REQUIRES => { Test::More=>q[0] }
+#     PREREQ_PM => { Carp=>q[0], Digest::SHA=>q[0], File::Basename=>q[0], File::Spec=>q[0], File::Temp=>q[0], FindBin=>q[0], Game::Terminal::Kit=>q[0.05], Getopt::Long=>q[0], IPC::Open3=>q[0], Object::Proto=>q[1.00], Object::Proto::Sugar=>q[1.00], Symbol=>q[0], Test::More=>q[0.98], Time::HiRes=>q[0] }
+#     TEST_REQUIRES => { File::Temp=>q[0], FindBin=>q[0], IPC::Open3=>q[0], Symbol=>q[0], Test::More=>q[0.98] }
 #     VERSION_FROM => q[lib/Game/Floppy.pm]
 #     clean => { FILES=>q[Game-Floppy-*] }
 #     dist => { COMPRESS=>q[gzip -9f], SUFFIX=>q[gz] }
+#     macro => { TARFLAGS=>q[--format=ustar -c -v -f] }
 
 # --- MakeMaker post_initialize section:
 
 
 # --- MakeMaker const_config section:
 
-# These definitions are from config.sh (via /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2/darwin-2level/Config.pm).
+# These definitions are from config.sh (via /opt/homebrew/opt/perl/lib/perl5/5.42/darwin-thread-multi-2level/Config.pm).
 # They may have been overridden via Makefile.PL or on the command line.
 AR = ar
 CC = cc
@@ -42,16 +44,16 @@ DLSRC = dl_dlopen.xs
 EXE_EXT = 
 FULL_AR = /usr/bin/ar
 LD = cc
-LDDLFLAGS =  -mmacosx-version-min=14.1 -bundle -undefined dynamic_lookup -fstack-protector-strong
-LDFLAGS =  -mmacosx-version-min=14.1 -fstack-protector-strong
+LDDLFLAGS = -bundle -undefined dynamic_lookup -fstack-protector-strong
+LDFLAGS =  -fstack-protector-strong
 LIBC = 
 LIB_EXT = .a
 OBJ_EXT = .o
 OSNAME = darwin
-OSVERS = 23.1.0
+OSVERS = 25.2.0
 RANLIB = ranlib
-SITELIBEXP = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/site_perl/5.38.2
-SITEARCHEXP = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/site_perl/5.38.2/darwin-2level
+SITELIBEXP = /opt/homebrew/opt/perl/lib/perl5/site_perl/5.42
+SITEARCHEXP = /opt/homebrew/opt/perl/lib/perl5/site_perl/5.42/darwin-thread-multi-2level
 SO = dylib
 VENDORARCHEXP = 
 VENDORLIBEXP = 
@@ -63,11 +65,11 @@ DIRFILESEP = /
 DFSEP = $(DIRFILESEP)
 NAME = Game::Floppy
 NAME_SYM = Game_Floppy
-VERSION = 0.01
+VERSION = 0.10
 VERSION_MACRO = VERSION
-VERSION_SYM = 0_01
+VERSION_SYM = 0_10
 DEFINE_VERSION = -D$(VERSION_MACRO)=\"$(VERSION)\"
-XS_VERSION = 0.01
+XS_VERSION = 0.10
 XS_VERSION_MACRO = XS_VERSION
 XS_DEFINE_VERSION = -D$(XS_VERSION_MACRO)=\"$(XS_VERSION)\"
 INST_ARCHLIB = blib/arch
@@ -76,64 +78,60 @@ INST_BIN = blib/bin
 INST_LIB = blib/lib
 INST_MAN1DIR = blib/man1
 INST_MAN3DIR = blib/man3
-MAN1EXT = 0
-MAN3EXT = 0
+MAN1EXT = 1
+MAN3EXT = 3
 MAN1SECTION = 1
 MAN3SECTION = 3
 INSTALLDIRS = site
+INSTALL_BASE = /Users/lnation/perl5-brew
 DESTDIR = 
-PREFIX = $(SITEPREFIX)
-PERLPREFIX = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2
-SITEPREFIX = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2
-VENDORPREFIX = 
-INSTALLPRIVLIB = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2
+PREFIX = $(INSTALL_BASE)
+INSTALLPRIVLIB = $(INSTALL_BASE)/lib/perl5
 DESTINSTALLPRIVLIB = $(DESTDIR)$(INSTALLPRIVLIB)
-INSTALLSITELIB = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/site_perl/5.38.2
+INSTALLSITELIB = $(INSTALL_BASE)/lib/perl5
 DESTINSTALLSITELIB = $(DESTDIR)$(INSTALLSITELIB)
-INSTALLVENDORLIB = 
+INSTALLVENDORLIB = $(INSTALL_BASE)/lib/perl5
 DESTINSTALLVENDORLIB = $(DESTDIR)$(INSTALLVENDORLIB)
-INSTALLARCHLIB = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2/darwin-2level
+INSTALLARCHLIB = $(INSTALL_BASE)/lib/perl5/darwin-thread-multi-2level
 DESTINSTALLARCHLIB = $(DESTDIR)$(INSTALLARCHLIB)
-INSTALLSITEARCH = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/site_perl/5.38.2/darwin-2level
+INSTALLSITEARCH = $(INSTALL_BASE)/lib/perl5/darwin-thread-multi-2level
 DESTINSTALLSITEARCH = $(DESTDIR)$(INSTALLSITEARCH)
-INSTALLVENDORARCH = 
+INSTALLVENDORARCH = $(INSTALL_BASE)/lib/perl5/darwin-thread-multi-2level
 DESTINSTALLVENDORARCH = $(DESTDIR)$(INSTALLVENDORARCH)
-INSTALLBIN = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/bin
+INSTALLBIN = $(INSTALL_BASE)/bin
 DESTINSTALLBIN = $(DESTDIR)$(INSTALLBIN)
-INSTALLSITEBIN = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/bin
+INSTALLSITEBIN = $(INSTALL_BASE)/bin
 DESTINSTALLSITEBIN = $(DESTDIR)$(INSTALLSITEBIN)
-INSTALLVENDORBIN = 
+INSTALLVENDORBIN = $(INSTALL_BASE)/bin
 DESTINSTALLVENDORBIN = $(DESTDIR)$(INSTALLVENDORBIN)
-INSTALLSCRIPT = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/bin
+INSTALLSCRIPT = $(INSTALL_BASE)/bin
 DESTINSTALLSCRIPT = $(DESTDIR)$(INSTALLSCRIPT)
-INSTALLSITESCRIPT = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/bin
+INSTALLSITESCRIPT = $(INSTALL_BASE)/bin
 DESTINSTALLSITESCRIPT = $(DESTDIR)$(INSTALLSITESCRIPT)
-INSTALLVENDORSCRIPT = 
+INSTALLVENDORSCRIPT = $(INSTALL_BASE)/bin
 DESTINSTALLVENDORSCRIPT = $(DESTDIR)$(INSTALLVENDORSCRIPT)
-INSTALLMAN1DIR = none
+INSTALLMAN1DIR = $(INSTALL_BASE)/man/man1
 DESTINSTALLMAN1DIR = $(DESTDIR)$(INSTALLMAN1DIR)
-INSTALLSITEMAN1DIR = $(INSTALLMAN1DIR)
+INSTALLSITEMAN1DIR = $(INSTALL_BASE)/man/man1
 DESTINSTALLSITEMAN1DIR = $(DESTDIR)$(INSTALLSITEMAN1DIR)
-INSTALLVENDORMAN1DIR = 
+INSTALLVENDORMAN1DIR = none
 DESTINSTALLVENDORMAN1DIR = $(DESTDIR)$(INSTALLVENDORMAN1DIR)
-INSTALLMAN3DIR = none
+INSTALLMAN3DIR = $(INSTALL_BASE)/man/man3
 DESTINSTALLMAN3DIR = $(DESTDIR)$(INSTALLMAN3DIR)
-INSTALLSITEMAN3DIR = $(INSTALLMAN3DIR)
+INSTALLSITEMAN3DIR = $(INSTALL_BASE)/man/man3
 DESTINSTALLSITEMAN3DIR = $(DESTDIR)$(INSTALLSITEMAN3DIR)
-INSTALLVENDORMAN3DIR = 
+INSTALLVENDORMAN3DIR = none
 DESTINSTALLVENDORMAN3DIR = $(DESTDIR)$(INSTALLVENDORMAN3DIR)
-PERL_LIB = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2
-PERL_ARCHLIB = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2/darwin-2level
-PERL_ARCHLIBDEP = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2/darwin-2level
+PERL_LIB = /opt/homebrew/opt/perl/lib/perl5/5.42
+PERL_ARCHLIB = /opt/homebrew/opt/perl/lib/perl5/5.42/darwin-thread-multi-2level
 LIBPERL_A = libperl.a
 FIRST_MAKEFILE = Makefile
 MAKEFILE_OLD = Makefile.old
 MAKE_APERL_FILE = Makefile.aperl
 PERLMAINCC = $(CC)
-PERL_INC = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2/darwin-2level/CORE
-PERL_INCDEP = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2/darwin-2level/CORE
-PERL = "/Users/lnation/perl5/perlbrew/perls/perl-5.38.2/bin/perl"
-FULLPERL = "/Users/lnation/perl5/perlbrew/perls/perl-5.38.2/bin/perl"
+PERL_INC = /opt/homebrew/opt/perl/lib/perl5/5.42/darwin-thread-multi-2level/CORE
+PERL = "/opt/homebrew/Cellar/perl/5.42.0/bin/perl"
+FULLPERL = "/opt/homebrew/Cellar/perl/5.42.0/bin/perl"
 ABSPERL = $(PERL)
 PERLRUN = $(PERL)
 FULLPERLRUN = $(FULLPERL)
@@ -146,9 +144,9 @@ PERM_DIR = 755
 PERM_RW = 644
 PERM_RWX = 755
 
-MAKEMAKER   = /Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2/ExtUtils/MakeMaker.pm
-MM_VERSION  = 7.70
-MM_REVISION = 77000
+MAKEMAKER   = /Users/lnation/perl5-brew/lib/perl5/ExtUtils/MakeMaker.pm
+MM_VERSION  = 7.7702
+MM_REVISION = 77702
 
 # FULLEXT = Pathname for extension directory (eg Foo/Bar/Oracle).
 # BASEEXT = Basename part of FULLEXT. May be just equal FULLEXT. (eg Oracle)
@@ -170,11 +168,13 @@ XS_FILES =
 C_FILES  = 
 O_FILES  = 
 H_FILES  = 
-MAN1PODS = 
-MAN3PODS = 
-
-# Where is the Config information that we are using/depend on
-CONFIGDEP = $(PERL_ARCHLIBDEP)$(DFSEP)Config.pm $(PERL_INCDEP)$(DFSEP)config.h
+MAN1PODS = bin/floppy
+MAN3PODS = lib/Game/Floppy.pm \
+	lib/Game/Floppy/Bot.pm \
+	lib/Game/Floppy/Error.pm \
+	lib/Game/Floppy/Raylib.pm \
+	lib/Game/Floppy/Result.pm \
+	lib/Game/Floppy/Terminal.pm
 
 # Where to build things
 INST_LIBDIR      = $(INST_LIB)/Game
@@ -190,23 +190,31 @@ INST_BOOT        =
 # Extra linker info
 EXPORT_LIST        = 
 PERL_ARCHIVE       = 
-PERL_ARCHIVEDEP    = 
 PERL_ARCHIVE_AFTER = 
 
 
-TO_INST_PM = floppy.pl \
-	lib/Game/Floppy.pm \
-	lib/Game/Floppy/Bird.pm \
-	lib/Game/Floppy/Sprite.pm \
-	lib/Game/Floppy/Tube.pm \
+TO_INST_PM = lib/Game/Floppy.pm \
+	lib/Game/Floppy/Bot.pm \
+	lib/Game/Floppy/Error.pm \
+	lib/Game/Floppy/Raylib.pm \
+	lib/Game/Floppy/Result.pm \
+	lib/Game/Floppy/Terminal.pm \
 	lib/Game/Floppy/resources/background-day.png \
-	lib/Game/Floppy/resources/bluebird-upflap.png \
 	lib/Game/Floppy/resources/bluebird.png \
 	lib/Game/Floppy/resources/pipe-green.png
+PERL_ARCHLIBDEP = /opt/homebrew/opt/perl/lib/perl5/5.42/darwin-thread-multi-2level
+PERL_INCDEP = /opt/homebrew/opt/perl/lib/perl5/5.42/darwin-thread-multi-2level/CORE
+
+
+# Dependencies info
+PERL_ARCHIVEDEP    = 
+
+# Where is the Config information that we are using/depend on
+CONFIGDEP = $(PERL_ARCHLIBDEP)$(DFSEP)Config.pm $(PERL_INCDEP)$(DFSEP)config.h
 
 
 # --- MakeMaker platform_constants section:
-MM_Unix_VERSION = 7.70
+MM_Unix_VERSION = 7.7702
 PERL_MALLOC_DEF = -DPERL_EXTMALLOC_DEF -Dmalloc=Perl_malloc -Dfree=Perl_mfree -Drealloc=Perl_realloc -Dcalloc=Perl_calloc
 
 
@@ -272,10 +280,11 @@ RCS_LABEL = rcs -Nv$(VERSION_SYM): -q
 DIST_CP = best
 DIST_DEFAULT = tardist
 DISTNAME = Game-Floppy
-DISTVNAME = Game-Floppy-0.01
+DISTVNAME = Game-Floppy-0.10
 
 
 # --- MakeMaker macro section:
+TARFLAGS = --format=ustar -c -v -f
 
 
 # --- MakeMaker depend section:
@@ -298,6 +307,7 @@ DISTVNAME = Game-Floppy-0.01
 PASTHRU = LIBPERL_A="$(LIBPERL_A)"\
 	LINKTYPE="$(LINKTYPE)"\
 	PREFIX="$(PREFIX)"\
+	INSTALL_BASE="$(INSTALL_BASE)"\
 	PASTHRU_DEFINE='$(DEFINE) $(PASTHRU_DEFINE)'\
 	PASTHRU_INC='$(INC) $(PASTHRU_INC)'
 
@@ -425,8 +435,23 @@ POD2MAN_EXE = $(PERLRUN) "-MExtUtils::Command::MM" -e pod2man "--"
 POD2MAN = $(POD2MAN_EXE)
 
 
-manifypods : pure_all config 
-	$(NOECHO) $(NOOP)
+manifypods : pure_all config  \
+	bin/floppy \
+	lib/Game/Floppy.pm \
+	lib/Game/Floppy/Bot.pm \
+	lib/Game/Floppy/Error.pm \
+	lib/Game/Floppy/Raylib.pm \
+	lib/Game/Floppy/Result.pm \
+	lib/Game/Floppy/Terminal.pm
+	$(NOECHO) $(POD2MAN) --section=$(MAN1SECTION) --perm_rw=$(PERM_RW) -u \
+	  bin/floppy $(INST_MAN1DIR)/floppy.$(MAN1EXT) 
+	$(NOECHO) $(POD2MAN) --section=$(MAN3SECTION) --perm_rw=$(PERM_RW) -u \
+	  lib/Game/Floppy.pm $(INST_MAN3DIR)/Game::Floppy.$(MAN3EXT) \
+	  lib/Game/Floppy/Bot.pm $(INST_MAN3DIR)/Game::Floppy::Bot.$(MAN3EXT) \
+	  lib/Game/Floppy/Error.pm $(INST_MAN3DIR)/Game::Floppy::Error.$(MAN3EXT) \
+	  lib/Game/Floppy/Raylib.pm $(INST_MAN3DIR)/Game::Floppy::Raylib.$(MAN3EXT) \
+	  lib/Game/Floppy/Result.pm $(INST_MAN3DIR)/Game::Floppy::Result.$(MAN3EXT) \
+	  lib/Game/Floppy/Terminal.pm $(INST_MAN3DIR)/Game::Floppy::Terminal.$(MAN3EXT) 
 
 
 
@@ -436,20 +461,20 @@ manifypods : pure_all config
 
 # --- MakeMaker installbin section:
 
-EXE_FILES = floppy.pl
+EXE_FILES = bin/floppy
 
-pure_all :: $(INST_SCRIPT)/floppy.pl
+pure_all :: $(INST_SCRIPT)/floppy
 	$(NOECHO) $(NOOP)
 
 realclean ::
 	$(RM_F) \
-	  $(INST_SCRIPT)/floppy.pl 
+	  $(INST_SCRIPT)/floppy 
 
-$(INST_SCRIPT)/floppy.pl : floppy.pl $(FIRST_MAKEFILE) $(INST_SCRIPT)$(DFSEP).exists $(INST_BIN)$(DFSEP).exists
-	$(NOECHO) $(RM_F) $(INST_SCRIPT)/floppy.pl
-	$(CP) floppy.pl $(INST_SCRIPT)/floppy.pl
-	$(FIXIN) $(INST_SCRIPT)/floppy.pl
-	-$(NOECHO) $(CHMOD) $(PERM_RWX) $(INST_SCRIPT)/floppy.pl
+$(INST_SCRIPT)/floppy : bin/floppy $(FIRST_MAKEFILE) $(INST_SCRIPT)$(DFSEP).exists $(INST_BIN)$(DFSEP).exists
+	$(NOECHO) $(RM_F) $(INST_SCRIPT)/floppy
+	$(CP) bin/floppy $(INST_SCRIPT)/floppy
+	$(FIXIN) $(INST_SCRIPT)/floppy
+	-$(NOECHO) $(CHMOD) $(PERM_RWX) $(INST_SCRIPT)/floppy
 
 
 
@@ -510,16 +535,20 @@ realclean purge :: realclean_subdirs
 metafile : create_distdir
 	$(NOECHO) $(ECHO) Generating META.yml
 	$(NOECHO) $(ECHO) '---' > META_new.yml
-	$(NOECHO) $(ECHO) 'abstract: '\''Floppy bird using raylib'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) 'abstract: '\''Floppy bird, as an engine'\''' >> META_new.yml
 	$(NOECHO) $(ECHO) 'author:' >> META_new.yml
 	$(NOECHO) $(ECHO) '  - '\''LNATION <email@lnation.org>'\''' >> META_new.yml
 	$(NOECHO) $(ECHO) 'build_requires:' >> META_new.yml
 	$(NOECHO) $(ECHO) '  ExtUtils::MakeMaker: '\''0'\''' >> META_new.yml
-	$(NOECHO) $(ECHO) '  Test::More: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  File::Temp: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  FindBin: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  IPC::Open3: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Symbol: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Test::More: '\''0.98'\''' >> META_new.yml
 	$(NOECHO) $(ECHO) 'configure_requires:' >> META_new.yml
 	$(NOECHO) $(ECHO) '  ExtUtils::MakeMaker: '\''0'\''' >> META_new.yml
 	$(NOECHO) $(ECHO) 'dynamic_config: 1' >> META_new.yml
-	$(NOECHO) $(ECHO) 'generated_by: '\''ExtUtils::MakeMaker version 7.70, CPAN::Meta::Converter version 2.150010'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) 'generated_by: '\''ExtUtils::MakeMaker version 7.7702, CPAN::Meta::Converter version 2.150010'\''' >> META_new.yml
 	$(NOECHO) $(ECHO) 'license: artistic_2' >> META_new.yml
 	$(NOECHO) $(ECHO) 'meta-spec:' >> META_new.yml
 	$(NOECHO) $(ECHO) '  url: http://module-build.sourceforge.net/META-spec-v1.4.html' >> META_new.yml
@@ -529,20 +558,33 @@ metafile : create_distdir
 	$(NOECHO) $(ECHO) '  directory:' >> META_new.yml
 	$(NOECHO) $(ECHO) '    - t' >> META_new.yml
 	$(NOECHO) $(ECHO) '    - inc' >> META_new.yml
-	$(NOECHO) $(ECHO) 'requires:' >> META_new.yml
+	$(NOECHO) $(ECHO) 'recommends:' >> META_new.yml
 	$(NOECHO) $(ECHO) '  Raylib::FFI: '\''0.02'\''' >> META_new.yml
-	$(NOECHO) $(ECHO) '  perl: '\''5.006'\''' >> META_new.yml
-	$(NOECHO) $(ECHO) 'version: 0.01' >> META_new.yml
-	$(NOECHO) $(ECHO) 'x_serialization_backend: '\''CPAN::Meta::YAML version 0.018'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Term::ReadKey: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) 'requires:' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Carp: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Digest::SHA: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  File::Basename: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  File::Spec: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Game::Terminal::Kit: '\''0.05'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Getopt::Long: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Object::Proto: '\''1.00'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Object::Proto::Sugar: '\''1.00'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  Time::HiRes: '\''0'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) '  perl: '\''5.014'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) 'resources:' >> META_new.yml
+	$(NOECHO) $(ECHO) '  repository: https://github.com/ThisUsedToBeAnEmail/Game-Floppy.git' >> META_new.yml
+	$(NOECHO) $(ECHO) 'version: '\''0.10'\''' >> META_new.yml
+	$(NOECHO) $(ECHO) 'x_serialization_backend: '\''CPAN::Meta::YAML version 0.020'\''' >> META_new.yml
 	-$(NOECHO) $(MV) META_new.yml $(DISTVNAME)/META.yml
 	$(NOECHO) $(ECHO) Generating META.json
 	$(NOECHO) $(ECHO) '{' > META_new.json
-	$(NOECHO) $(ECHO) '   "abstract" : "Floppy bird using raylib",' >> META_new.json
+	$(NOECHO) $(ECHO) '   "abstract" : "Floppy bird, as an engine",' >> META_new.json
 	$(NOECHO) $(ECHO) '   "author" : [' >> META_new.json
 	$(NOECHO) $(ECHO) '      "LNATION <email@lnation.org>"' >> META_new.json
 	$(NOECHO) $(ECHO) '   ],' >> META_new.json
 	$(NOECHO) $(ECHO) '   "dynamic_config" : 1,' >> META_new.json
-	$(NOECHO) $(ECHO) '   "generated_by" : "ExtUtils::MakeMaker version 7.70, CPAN::Meta::Converter version 2.150010",' >> META_new.json
+	$(NOECHO) $(ECHO) '   "generated_by" : "ExtUtils::MakeMaker version 7.7702, CPAN::Meta::Converter version 2.150010",' >> META_new.json
 	$(NOECHO) $(ECHO) '   "license" : [' >> META_new.json
 	$(NOECHO) $(ECHO) '      "artistic_2"' >> META_new.json
 	$(NOECHO) $(ECHO) '   ],' >> META_new.json
@@ -569,19 +611,42 @@ metafile : create_distdir
 	$(NOECHO) $(ECHO) '         }' >> META_new.json
 	$(NOECHO) $(ECHO) '      },' >> META_new.json
 	$(NOECHO) $(ECHO) '      "runtime" : {' >> META_new.json
-	$(NOECHO) $(ECHO) '         "requires" : {' >> META_new.json
+	$(NOECHO) $(ECHO) '         "recommends" : {' >> META_new.json
 	$(NOECHO) $(ECHO) '            "Raylib::FFI" : "0.02",' >> META_new.json
-	$(NOECHO) $(ECHO) '            "perl" : "5.006"' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Term::ReadKey" : "0"' >> META_new.json
+	$(NOECHO) $(ECHO) '         },' >> META_new.json
+	$(NOECHO) $(ECHO) '         "requires" : {' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Carp" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Digest::SHA" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "File::Basename" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "File::Spec" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Game::Terminal::Kit" : "0.05",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Getopt::Long" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Object::Proto" : "1.00",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Object::Proto::Sugar" : "1.00",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Time::HiRes" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "perl" : "5.014"' >> META_new.json
 	$(NOECHO) $(ECHO) '         }' >> META_new.json
 	$(NOECHO) $(ECHO) '      },' >> META_new.json
 	$(NOECHO) $(ECHO) '      "test" : {' >> META_new.json
 	$(NOECHO) $(ECHO) '         "requires" : {' >> META_new.json
-	$(NOECHO) $(ECHO) '            "Test::More" : "0"' >> META_new.json
+	$(NOECHO) $(ECHO) '            "File::Temp" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "FindBin" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "IPC::Open3" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Symbol" : "0",' >> META_new.json
+	$(NOECHO) $(ECHO) '            "Test::More" : "0.98"' >> META_new.json
 	$(NOECHO) $(ECHO) '         }' >> META_new.json
 	$(NOECHO) $(ECHO) '      }' >> META_new.json
 	$(NOECHO) $(ECHO) '   },' >> META_new.json
 	$(NOECHO) $(ECHO) '   "release_status" : "stable",' >> META_new.json
-	$(NOECHO) $(ECHO) '   "version" : 0.01,' >> META_new.json
+	$(NOECHO) $(ECHO) '   "resources" : {' >> META_new.json
+	$(NOECHO) $(ECHO) '      "repository" : {' >> META_new.json
+	$(NOECHO) $(ECHO) '         "type" : "git",' >> META_new.json
+	$(NOECHO) $(ECHO) '         "url" : "https://github.com/ThisUsedToBeAnEmail/Game-Floppy.git",' >> META_new.json
+	$(NOECHO) $(ECHO) '         "web" : "https://github.com/ThisUsedToBeAnEmail/Game-Floppy"' >> META_new.json
+	$(NOECHO) $(ECHO) '      }' >> META_new.json
+	$(NOECHO) $(ECHO) '   },' >> META_new.json
+	$(NOECHO) $(ECHO) '   "version" : "0.10",' >> META_new.json
 	$(NOECHO) $(ECHO) '   "x_serialization_backend" : "JSON::PP version 4.16"' >> META_new.json
 	$(NOECHO) $(ECHO) '}' >> META_new.json
 	-$(NOECHO) $(MV) META_new.json $(DISTVNAME)/META.json
@@ -839,8 +904,8 @@ $(FIRST_MAKEFILE) : Makefile.PL $(CONFIGDEP)
 
 # --- MakeMaker makeaperl section ---
 MAP_TARGET    = perl
-FULLPERL      = "/Users/lnation/perl5/perlbrew/perls/perl-5.38.2/bin/perl"
-MAP_PERLINC   = "-Iblib/arch" "-Iblib/lib" "-I/Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2/darwin-2level" "-I/Users/lnation/perl5/perlbrew/perls/perl-5.38.2/lib/5.38.2"
+FULLPERL      = "/opt/homebrew/Cellar/perl/5.42.0/bin/perl"
+MAP_PERLINC   = "-Iblib/arch" "-Iblib/lib" "-I/opt/homebrew/opt/perl/lib/perl5/5.42/darwin-thread-multi-2level" "-I/opt/homebrew/opt/perl/lib/perl5/5.42"
 
 $(MAP_TARGET) :: $(MAKE_APERL_FILE)
 	$(MAKE) $(USEMAKEFILE) $(MAKE_APERL_FILE) $@
@@ -891,13 +956,21 @@ testdb_static :: static pure_all
 # --- MakeMaker ppd section:
 # Creates a PPD (Perl Package Description) for a binary distribution.
 ppd :
-	$(NOECHO) $(ECHO) '<SOFTPKG NAME="Game-Floppy" VERSION="0.01">' > Game-Floppy.ppd
-	$(NOECHO) $(ECHO) '    <ABSTRACT>Floppy bird using raylib</ABSTRACT>' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '<SOFTPKG NAME="Game-Floppy" VERSION="0.10">' > Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '    <ABSTRACT>Floppy bird, as an engine</ABSTRACT>' >> Game-Floppy.ppd
 	$(NOECHO) $(ECHO) '    <AUTHOR>LNATION &lt;email@lnation.org&gt;</AUTHOR>' >> Game-Floppy.ppd
 	$(NOECHO) $(ECHO) '    <IMPLEMENTATION>' >> Game-Floppy.ppd
-	$(NOECHO) $(ECHO) '        <PERLCORE VERSION="5,006,0,0" />' >> Game-Floppy.ppd
-	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Raylib::FFI" VERSION="0.02" />' >> Game-Floppy.ppd
-	$(NOECHO) $(ECHO) '        <ARCHITECTURE NAME="darwin-2level-5.38" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <PERLCORE VERSION="5,014,0,0" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Carp::" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Digest::SHA" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="File::Basename" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="File::Spec" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Game::Terminal::Kit" VERSION="0.05" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Getopt::Long" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Object::Proto" VERSION="1.00" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Object::Proto::Sugar" VERSION="1.00" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <REQUIRE NAME="Time::HiRes" />' >> Game-Floppy.ppd
+	$(NOECHO) $(ECHO) '        <ARCHITECTURE NAME="darwin-thread-multi-2level-5.42" />' >> Game-Floppy.ppd
 	$(NOECHO) $(ECHO) '        <CODEBASE HREF="" />' >> Game-Floppy.ppd
 	$(NOECHO) $(ECHO) '    </IMPLEMENTATION>' >> Game-Floppy.ppd
 	$(NOECHO) $(ECHO) '</SOFTPKG>' >> Game-Floppy.ppd
@@ -906,14 +979,18 @@ ppd :
 # --- MakeMaker pm_to_blib section:
 
 pm_to_blib : $(FIRST_MAKEFILE) $(TO_INST_PM)
-	$(NOECHO) $(ABSPERLRUN) -MExtUtils::Install -e 'pm_to_blib({@ARGV}, '\''$(INST_LIB)/auto'\'', q[$(PM_FILTER)], '\''$(PERM_DIR)'\'')' -- \
-	  'floppy.pl' '$(INST_LIB)/Game/floppy.pl' \
+	$(NOECHO) $(ABSPERLRUN) -MExtUtils::Install -e '$$i=0; $$n=$$#ARGV; $$i++ until $$i > $$n or $$ARGV[$$i] eq q{--};' \
+	  -e 'die q{Failed to find -- in }.join(q{|},@ARGV) if $$i > $$n;' \
+	  -e '@parts=splice @ARGV,0,$$i+1;' \
+	  -e 'pop @parts; $$filter=join q{ }, map qq{"$$_"}, @parts;' \
+	  -e 'pm_to_blib({@ARGV}, '\''$(INST_LIB)/auto'\'', $$filter, '\''$(PERM_DIR)'\'')' -- $(PM_FILTER) -- \
 	  'lib/Game/Floppy.pm' 'blib/lib/Game/Floppy.pm' \
-	  'lib/Game/Floppy/Bird.pm' 'blib/lib/Game/Floppy/Bird.pm' \
-	  'lib/Game/Floppy/Sprite.pm' 'blib/lib/Game/Floppy/Sprite.pm' \
-	  'lib/Game/Floppy/Tube.pm' 'blib/lib/Game/Floppy/Tube.pm' \
+	  'lib/Game/Floppy/Bot.pm' 'blib/lib/Game/Floppy/Bot.pm' \
+	  'lib/Game/Floppy/Error.pm' 'blib/lib/Game/Floppy/Error.pm' \
+	  'lib/Game/Floppy/Raylib.pm' 'blib/lib/Game/Floppy/Raylib.pm' \
+	  'lib/Game/Floppy/Result.pm' 'blib/lib/Game/Floppy/Result.pm' \
+	  'lib/Game/Floppy/Terminal.pm' 'blib/lib/Game/Floppy/Terminal.pm' \
 	  'lib/Game/Floppy/resources/background-day.png' 'blib/lib/Game/Floppy/resources/background-day.png' \
-	  'lib/Game/Floppy/resources/bluebird-upflap.png' 'blib/lib/Game/Floppy/resources/bluebird-upflap.png' \
 	  'lib/Game/Floppy/resources/bluebird.png' 'blib/lib/Game/Floppy/resources/bluebird.png' \
 	  'lib/Game/Floppy/resources/pipe-green.png' 'blib/lib/Game/Floppy/resources/pipe-green.png' 
 	$(NOECHO) $(TOUCH) pm_to_blib
@@ -923,6 +1000,12 @@ pm_to_blib : $(FIRST_MAKEFILE) $(TO_INST_PM)
 
 # here so even if top_targets is overridden, these will still be defined
 # gmake will silently still work if any are .PHONY-ed but nmake won't
+
+test_static ::
+	$(NOECHO) $(NOOP)
+
+test_dynamic ::
+	$(NOECHO) $(NOOP)
 
 static ::
 	$(NOECHO) $(NOOP)
